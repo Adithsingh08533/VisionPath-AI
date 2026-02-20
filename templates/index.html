@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionPath AI - Navigation Assistant for Visually Impaired</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>VisionPath AI</h1>
+            <p class="subtitle">Calm, assistive navigation companion</p>
+        </header>
+
+        <main>
+            <section class="top-row">
+                <div class="primary-controls" aria-label="Navigation controls">
+                    <button id="startBtn" class="btn btn-primary" aria-label="Start navigation">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">Start</span>
+                    </button>
+                    <button id="stopBtn" class="btn btn-secondary" aria-label="Stop navigation" disabled>
+                        <span class="btn-icon">⏹</span>
+                        <span class="btn-text">Stop</span>
+                    </button>
+                    <button id="sosBtn" class="btn btn-sos" aria-label="Emergency SOS. Long press to activate.">
+                        <span class="btn-icon">⚠</span>
+                        <span class="btn-text">SOS</span>
+                    </button>
+                </div>
+
+                <div class="mode-panels">
+                    <div class="alert-mode-panel" aria-label="Alert mode selector">
+                        <label for="alertMode" class="mode-label">Alerts</label>
+                        <select id="alertMode" class="mode-selector" aria-label="Select alert mode">
+                            <option value="english">English voice</option>
+                            <option value="sound">Beep / tones</option>
+                        </select>
+                    </div>
+
+                    <div class="environment-panel" aria-label="Environment selector">
+                        <label for="environmentMode" class="mode-label">Environment</label>
+                        <select id="environmentMode" class="mode-selector" aria-label="Select environment mode">
+                            <option value="outdoor">Outdoor</option>
+                            <option value="indoor">Indoor</option>
+                            <option value="auto">Auto (experimental)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <div class="status-panel">
+                <div id="status" class="status-indicator" role="status" aria-live="polite">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Ready</span>
+                </div>
+            </div>
+
+            <div class="video-and-info">
+                <div class="video-container" aria-label="Live camera feedback for helpers">
+                    <img id="videoStream" src="/video_feed" alt="Live camera feed with object detection" />
+                </div>
+
+                <div class="info-panel">
+                    <h2>Nearby objects</h2>
+                    <div id="detections" class="detections-list" role="region" aria-live="polite" aria-label="Object detections">
+                        <p class="no-detections">No objects detected. Press Start to begin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="quick-help" aria-label="Quick usage hints">
+                <p>Long-press SOS for emergency help. Audio and gentle vibration confirm every action.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>VisionPath AI · Designed for confidence and safety</p>
+        </footer>
+    </div>
+
+    <!-- Audio element for alerts -->
+    <audio id="alertSound" preload="auto">
+        <source src="{{ url_for('static', filename='alert.mp3') }}" type="audio/mpeg">
+    </audio>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
